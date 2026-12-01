@@ -124,7 +124,8 @@ var x = 0, y = 0; //координаты текущего пикселя на э
 var t = 0, dt = 0.025; /*dt = 0.1;*/ //переменная времени для анамации и шага анимации;
 var dist = "загрузка..."; //отображаемое значение расстояния до функции в точке по координатам в центре экрана
 let animation = false; //запущена ли анимация
-var buttontype = -1; //тип кнопки мыши
+let buttontype = -1; //тип кнопки мыши
+let buttontypemenu = -1; //тип кнопки мыши при растягивании меню
 var parser; //var operations = []; //последовательность операций для вычисления
 var parser2;
 var fValue = ""; //ссылка на переменную результата расчёта последовательности операций
@@ -200,7 +201,7 @@ function button2_Click() { //нажатие на кнопку "Обновить 
 }
 
 function pictureBox1_MouseDown(e) { //опускание кнопки мыши при нажатии на pictureBox1
-    buttontype = e.button
+    buttontype = e.button;
 
     if (e.button === 0) { // Левая кнопка мыши
         const rect = e.target.getBoundingClientRect();
@@ -645,38 +646,47 @@ function checkBox3_Click() { //переключение настройки "Ск
 
 
 function menu_MouseDown(e) { //опускание кнопки мыши при нажатии на stretchArea
-	const rect = e.target.getBoundingClientRect();
-	Lm = e.clientY - rect.top; 
-	menu.style.transitionDuration = "0s";
+	buttontypemenu = e.button;
+	if(buttontypemenu === 0) {
+		const rect = e.target.getBoundingClientRect();
+		Lm = e.clientY - rect.top; 
+		menu.style.transitionDuration = "0s";
+	}
 }
 
 function menu_TouchDown(e) { //опускание пальца при нажатии на stretchArea
+	buttontypemenu = 0;
 	const rect = e.target.getBoundingClientRect();
 	Lm = e.touches[0].clientY - rect.top;
 	menu.style.transitionDuration = "0s";
 }
 
 function menu_MouseMove(e) { //перемещение мыши по stretchArea
-	const rect = e.target.getBoundingClientRect();
-	var dm = e.clientY - rect.top;
-	menu.style.height = `${menu.offsetHeight + Lm - dm}px`;
-	if(menu.offsetHeight < 200) menu.style.height = "200px";
-	if(menu.offsetHeight > window.innerHeight) menu.style.height = `${window.innerHeight}px`;
-	//Lm = dm;
-	textBox8.value = menu.offsetHeight;
+	if(buttontypemenu === 0) {
+		const rect = e.target.getBoundingClientRect();
+		var dm = e.clientY - rect.top;
+		menu.style.height = `${menu.offsetHeight + Lm - dm}px`;
+		if(menu.offsetHeight < 200) menu.style.height = "200px";
+		if(menu.offsetHeight > window.innerHeight) menu.style.height = `${window.innerHeight}px`;
+		//Lm = dm;
+		textBox8.value = menu.offsetHeight;
+	}
 }
 
 function menu_TouchMove(e) { //перемещение пальца по stretchArea
-	const rect = e.target.getBoundingClientRect();
-	var dm = e.touches[0].clientY - rect.top;
-	menu.style.height = `${menu.offsetHeight + Lm - dm}px`;
-	if(menu.offsetHeight < 200) menu.style.height = "200px";
-	if(menu.offsetHeight > window.innerHeight) menu.style.height = `${window.innerHeight}px`;
-	//Lm = dm;
-	textBox8.value = menu.offsetHeight;
+	if(buttontypemenu === 0) {
+		const rect = e.target.getBoundingClientRect();
+		var dm = e.touches[0].clientY - rect.top;
+		menu.style.height = `${menu.offsetHeight + Lm - dm}px`;
+		if(menu.offsetHeight < 200) menu.style.height = "200px";
+		if(menu.offsetHeight > window.innerHeight) menu.style.height = `${window.innerHeight}px`;
+		//Lm = dm;
+		textBox8.value = menu.offsetHeight;
+	}
 }
 
 function menu_MouseUp(e) { //поднятие кнопки мыши или пальца с stretchArea
+	buttontypemenu = -1;
 	menu.style.transitionDuration = "0.3s";
 }
 
